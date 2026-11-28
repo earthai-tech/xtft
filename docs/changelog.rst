@@ -85,6 +85,10 @@ First public version.
   and keep the version switcher beside the logo.
 * |Docs| Add a numbered User guide contents tree, searchable API tables,
   changelog badges and a GitHub sidebar card.
-* |Enhancement| Expand the runnable example gallery to fifteen examples,
+* |Enhancement| Expand the runnable example gallery to eighteen examples,
   including controlled model comparisons and a multi-seed pipeline
   evaluation with separate selection and calibration periods.
+* |Docs| Replace repeated comparison bar charts with horizon curves,
+  paired errors, interval diagnostics and annotated maps. Add examples
+  of variable selection, learned recency windows and scale attribution,
+  with numerical interpretations and explicit limits on their meaning.

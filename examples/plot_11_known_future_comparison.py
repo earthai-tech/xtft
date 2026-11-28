@@ -3,11 +3,10 @@ Compare known-future inputs with lag-only models
 ================================================
 
 Compare XTFT with ridge regressions on the same chronological windows.
-One ridge model sees only past targets; the other also sees the planned
-future input. The target responds linearly to that input, so the
-informed
-ridge is a useful, deliberately strong baseline. This small synthetic
-experiment demonstrates information access, not a general model
+One ridge sees only target lags; the other also sees the planned future
+input. The synthetic target depends linearly on that plan, making the
+informed ridge a strong baseline. This example separates information
+access from model architecture; it does not establish a general
 ranking.
 """
 
@@ -103,34 +102,116 @@ scores = {
 print("Test MAE in training-scaled units:", scores)
 
 # %%
-# Inspect a test window and aggregate errors
-# ------------------------------------------
-fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), layout="constrained")
-axes[0].plot(
-    np.arange(1, H + 1), y_test[0], "ko-", label="Observed", ms=4
-)
+# Read the forecast and the paired comparison
+# -------------------------------------------
+# **A:** observations and medians for the first test window, chosen
+# before
+# looking at accuracy. The planned input is random through time, so
+# past
+# target values cannot reveal its future realisation.
+#
+# **B:** each line is mean absolute error over all test windows,
+# evaluated
+# separately at each forecast horizon. Lower curves are better. This
+# shows whether an overall score hides differences between horizons.
+#
+# **C:** each dot pairs the two ridge models on one identical test
+# window.
+# Below the diagonal means adding the future plan reduces that window's
+# error. This is the most controlled comparison: the model family,
+# penalty and target data are held fixed; the available inputs change.
+fig = plt.figure(figsize=(10, 7.5), layout="constrained")
+grid = fig.add_gridspec(2, 2)
+axes = [
+    fig.add_subplot(grid[0, :]),
+    fig.add_subplot(grid[1, 0]),
+    fig.add_subplot(grid[1, 1]),
+]
+steps = np.arange(1, H + 1)
+axes[0].plot(steps, y_test[0], "ko-", label="Observed", ms=4)
 colors = ["#0f8a73", "#c57850", "#6079aa"]
 for (name, values), color in zip(
     forecasts.items(), colors, strict=True
 ):
     axes[0].plot(
-        np.arange(1, H + 1),
-        values[0],
-        "o--",
-        ms=3,
+        steps, values[0], "o--", color=color, ms=3, label=name
+    )
+    axes[1].plot(
+        steps,
+        np.abs(values - y_test).mean(axis=0),
+        "o-",
         color=color,
+        ms=4,
         label=name,
     )
 axes[0].set(
-    title="A future plan changes the target",
+    title="A / One fixed test window",
     xlabel="Horizon",
-    ylabel="Scaled target",
+    ylabel="Training-scaled target",
 )
-axes[0].legend(frameon=False, fontsize=8)
-axes[1].barh(list(scores), list(scores.values()), color=colors)
+axes[0].legend(frameon=False, fontsize=8, ncol=2)
 axes[1].set(
-    title="Same test windows, different inputs",
-    xlabel="MAE (lower is better)",
+    title="B / Error at each horizon",
+    xlabel="Horizon",
+    ylabel="MAE over all test windows",
 )
+axes[1].legend(frameon=False, fontsize=7)
+lag_error = np.abs(forecasts["Ridge: lags"] - y_test).mean(axis=1)
+plan_error = np.abs(forecasts["Ridge: lags + plan"] - y_test).mean(
+    axis=1
+)
+limit = 1.05 * max(lag_error.max(), plan_error.max())
+axes[2].plot([0, limit], [0, limit], "--", color="#939ba7", lw=1)
+for series, color in enumerate(
+    plt.get_cmap("viridis")(np.linspace(0.1, 0.9, 4))
+):
+    rows = test.index[:, 0] == series
+    axes[2].scatter(
+        lag_error[rows],
+        plan_error[rows],
+        s=32,
+        color=color,
+        label=f"Series {series}",
+        edgecolors="white",
+        linewidth=0.5,
+    )
+axes[2].set(
+    title="C / Does future information help ridge?",
+    xlabel="Lag-only ridge MAE",
+    ylabel="Ridge + plan MAE",
+    xlim=(0, limit),
+    ylim=(0, limit),
+    aspect="equal",
+)
+axes[2].legend(frameon=False, fontsize=7)
 for ax in axes:
     ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(alpha=0.12)
+
+# %%
+# Interpret information access separately from architecture
+# ---------------------------------------------------------
+# The informed ridge is well matched to the linear synthetic generator.
+# If it beats XTFT, that is a useful result rather than a failed
+# example:
+# a small neural model is not automatically preferable to a suitable
+# simpler baseline. XTFT's training budget here is only eight epochs.
+#
+# The ridge pair isolates the value of the future input more directly
+# than comparing lag-only ridge with XTFT, because both architecture
+# and
+# information differ in that latter comparison. Windows share
+# histories,
+# and only one seed is used; these dots do not constitute independent
+# evidence of superiority on other datasets.
+best = min(scores, key=scores.get)
+print(f"Lowest aggregate test MAE: {best} ({scores[best]:.3f}).")
+reduction = 1 - scores["Ridge: lags + plan"] / scores["Ridge: lags"]
+print(
+    f"Adding the plan changes ridge's aggregate MAE by "
+    f"{-100 * reduction:+.1f}% relative to lag-only ridge."
+)
+print(
+    f"Ridge + plan improves on lag-only ridge in "
+    f"{np.mean(plan_error < lag_error):.1%} of the test windows."
+)

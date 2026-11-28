@@ -112,37 +112,134 @@ scores = {
 print("Test MAE in scaled units:", scores)
 
 # %%
-# Display the shared gaps and test errors
-# ---------------------------------------
-fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), layout="constrained")
+# Read the missing-data comparison
+# --------------------------------
+# **A:** the first test window shows the input gap and each median
+# forecast. The shaded history segment is missing input, not a
+# predicted
+# interval. The first window is fixed in advance, not selected for fit.
+#
+# **B:** mean absolute error at each horizon uses every test window.
+# Lower curves are better; a single average can hide horizon
+# differences.
+#
+# **C:** each dot is one test window, with mean-filled error on the
+# x-axis
+# and native-gap error on the y-axis. Below the diagonal favours native
+# handling; above it favours filling. Colours identify the three
+# series.
+# These windows share histories, so the dots are not independent
+# trials.
+fig = plt.figure(figsize=(10, 7.5), layout="constrained")
+grid = fig.add_gridspec(2, 2)
+axes = [
+    fig.add_subplot(grid[0, :]),
+    fig.add_subplot(grid[1, 0]),
+    fig.add_subplot(grid[1, 1]),
+]
+colors = ["#0f8a73", "#c57850", "#6079aa"]
+past = windows[2][0]["past"][:, 0]
+history_steps = np.arange(-T + 1, 1)
+missing_steps = history_steps[~np.isfinite(past)]
+axes[0].axvspan(
+    missing_steps.min() - 0.5,
+    missing_steps.max() + 0.5,
+    color="#c57850",
+    alpha=0.12,
+)
 axes[0].plot(
-    np.arange(-T + 1, 1),
-    windows[2][0]["past"][:, 0],
+    history_steps,
+    past,
     "o-",
     color="#253956",
     ms=3,
-    label="Observed input",
+    label="Observed history",
 )
 axes[0].plot(
-    np.arange(1, H + 1), y_test[0], "ko-", ms=3, label="Target"
+    np.arange(1, H + 1), y_test[0], "ko-", ms=3, label="Future target"
 )
-colors = ["#0f8a73", "#c57850", "#6079aa"]
-for (name, value), color in zip(
+for (name, values), color in zip(
     forecasts.items(), colors, strict=True
 ):
     axes[0].plot(
-        np.arange(1, H + 1), value[0], color=color, label=name
+        np.arange(1, H + 1), values[0], color=color, label=name
+    )
+    errors = np.abs(values - y_test).mean(axis=0)
+    axes[1].plot(
+        np.arange(1, H + 1),
+        errors,
+        "o-",
+        color=color,
+        ms=4,
+        label=name,
     )
 axes[0].axvline(0.5, color="#939ba7", ls="--", lw=1)
 axes[0].set(
-    title="Identical missing blocks",
-    xlabel="Step relative to origin",
-    ylabel="Scaled target",
+    title="A / One fixed test window",
+    xlabel="Step from origin",
+    ylabel="Training-scaled target",
 )
-axes[0].legend(frameon=False, fontsize=7)
-axes[1].barh(list(scores), list(scores.values()), color=colors)
+axes[0].legend(frameon=False, fontsize=8, loc="upper right", ncol=2)
 axes[1].set(
-    title="Observed targets only", xlabel="Test MAE (lower is better)"
+    title="B / Error across the horizon",
+    xlabel="Forecast horizon",
+    ylabel="MAE over all test windows",
 )
+axes[1].legend(frameon=False, fontsize=7)
+native_error = np.abs(forecasts["XTFT: native gaps"] - y_test).mean(
+    axis=1
+)
+filled_error = np.abs(forecasts["XTFT: mean-filled"] - y_test).mean(
+    axis=1
+)
+limit = 1.08 * max(native_error.max(), filled_error.max())
+axes[2].plot([0, limit], [0, limit], "--", color="#939ba7", lw=1)
+for series in range(panel.n_series):
+    rows = indices[2][:, 0] == series
+    axes[2].scatter(
+        filled_error[rows],
+        native_error[rows],
+        s=32,
+        color=colors[series],
+        alpha=0.8,
+        label=f"Series {series}",
+        edgecolors="white",
+        linewidth=0.5,
+    )
+axes[2].set(
+    title="C / Paired test-window errors",
+    xlabel="Mean-filled MAE",
+    ylabel="Native-gap MAE",
+    xlim=(0, limit),
+    ylim=(0, limit),
+    aspect="equal",
+)
+axes[2].legend(frameon=False, fontsize=7)
 for ax in axes:
     ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(alpha=0.12)
+
+# %%
+# What this run actually shows
+# ----------------------------
+# Mean filling is a meaningful baseline: on a short, smooth synthetic
+# series it can outperform a model with more missing-data machinery.
+# Native handling retains a mask and a learned decay; that modelling
+# capability is distinct from an unconditional accuracy advantage.
+# Repeat with other seeds, gap lengths and training budgets before
+# drawing a general conclusion. No imputation method is tuned here.
+best = min(scores, key=scores.get)
+print(
+    f"Lowest aggregate test MAE in this run: {best} "
+    f"({scores[best]:.3f})."
+)
+print(
+    f"Native-gap handling has lower window MAE than mean filling in "
+    f"{np.mean(native_error < filled_error):.1%} of test windows."
+)
+difference = scores["XTFT: native gaps"] - scores["XTFT: mean-filled"]
+print(
+    f"Native minus mean-filled aggregate MAE: "
+    f"{difference:+.3f}; "
+    "negative favours native handling."
+)

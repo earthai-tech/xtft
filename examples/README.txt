@@ -38,3 +38,13 @@ A complete evaluation protocol
 four chronological periods, selection and calibration on separate
 observations, matched-input baselines, and a summary of accuracy,
 coverage, interval width, proper interval scores and runtime.
+
+Inspect a fitted XTFT
+---------------------
+
+* :doc:`plot_16_variable_selection` maps selection-weight axes to the
+  original column names and separates routing from predictive importance.
+* :doc:`plot_17_attention_windows` converts learned recency windows to
+  original time units and distinguishes bias factors from full attention.
+* :doc:`plot_18_scale_attribution` compares scale attention mass with
+  memory-token shares and explains why attribution is not an ablation.

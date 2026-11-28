@@ -155,6 +155,7 @@ def original_units(panel, values, index):
 # period for early stopping. Neither model sees calibration targets
 # while fitting. No test target enters calibration or model selection.
 records = []
+horizon_records = []
 example = None
 for seed in SEEDS:
     panel, datasets, indices, targets = prepare(seed)
@@ -244,6 +245,17 @@ for seed in SEEDS:
         assert np.isfinite(q).all()
         assert (np.diff(q, axis=-1) >= 0).all()
         metrics = evaluate_quantile_forecast(observed, q, QUANTILES)
+        for step, error in enumerate(
+            np.abs(observed - q[..., 1]).mean(axis=0), 1
+        ):
+            horizon_records.append(
+                {
+                    "seed": seed,
+                    "model": name,
+                    "horizon": step,
+                    "mae": error,
+                }
+            )
         records.append(
             {
                 "seed": seed,
@@ -284,62 +296,177 @@ print(
 print(summary.round(3).to_string())
 
 # %%
-# Read accuracy, uncertainty and cost together
-# --------------------------------------------
-# Error bars below are sample standard deviations across three seeds,
-# not confidence intervals. CQR can change interval widths while
-# leaving the median unchanged. Under test drift, inspect actual
-# coverage rather than assuming it remains at the nominal level.
-fig, axes = plt.subplots(2, 2, figsize=(11, 7), layout="constrained")
-for ax, metric, title in zip(
-    axes.flat[:3],
-    ["mae", "coverage_80", "width_80"],
-    ["Point accuracy", "Empirical 80% coverage", "Interval width"],
-    strict=True,
-):
-    means = summary.loc[METHODS, (metric, "mean")].to_numpy()
-    stds = summary.loc[METHODS, (metric, "std")].to_numpy()
-    ax.bar(
-        np.arange(len(METHODS)),
-        means,
-        yerr=stds,
-        color=COLORS,
-        capsize=3,
-        width=0.65,
-    )
-    ax.set_xticks(
-        np.arange(len(METHODS)),
-        METHODS,
-        rotation=18,
-        ha="right",
-        fontsize=8,
-    )
-    ax.set_title(title)
-    ax.set_ylabel(
-        "Fraction" if metric == "coverage_80" else "Target units"
-    )
-    if metric == "coverage_80":
-        ax.axhline(0.8, color="#253956", ls="--", lw=1)
-        ax.set_ylim(0, 1.05)
-    ax.spines[["top", "right"]].set_visible(False)
-observed, predictions = example
-ax = axes[1, 1]
+# Read the four diagnostic panels
+# -------------------------------
+# **A / Horizon errors:** each line averages the three seed-specific
+# horizon MAEs; shading is plus/minus one sample standard deviation.
+# Lower is better. Raw and calibrated XTFT medians coincide, so only
+# the
+# calibrated pipeline is drawn here to avoid an overlapping curve.
+#
+# **B / Coverage versus width:** each small dot is one seed. Large
+# markers
+# locate the mean; horizontal and vertical ranges show sample standard
+# deviations. The dashed line is 80% nominal coverage. Greater width
+# can
+# improve coverage, but width alone is not a performance score.
+#
+# **C / Interval score:** hollow dots are individual seeds; filled
+# points
+# and ranges are the mean and sample SD. The proper interval score
+# penalises both excessive width and missed observations; lower is
+# better.
+#
+# **D / Forecast:** the first test window of the first seed is fixed in
+# advance. Curves show three medians; only XTFT's calibrated
+# interval is
+# shaded. This one window illustrates behaviour, not aggregate
+# accuracy.
+fig, axes = plt.subplots(2, 2, figsize=(12, 8), layout="constrained")
+horizon_results = pd.DataFrame(horizon_records)
 steps = np.arange(1, H + 1)
-ax.plot(steps, observed, "ko-", label="Observed", ms=4)
+for name, color in zip(METHODS[1:], COLORS[1:], strict=True):
+    values = horizon_results[horizon_results["model"] == name]
+    stats = values.groupby("horizon")["mae"].agg(["mean", "std"])
+    means, stds = stats["mean"].to_numpy(), stats["std"].to_numpy()
+    axes[0, 0].plot(steps, means, "o-", color=color, ms=4, label=name)
+    axes[0, 0].fill_between(
+        steps,
+        np.maximum(0, means - stds),
+        means + stds,
+        color=color,
+        alpha=0.12,
+    )
+axes[0, 0].set(
+    title="A / Error by forecast horizon",
+    xlabel="Horizon",
+    ylabel="MAE in target units",
+)
+axes[0, 0].legend(frameon=False, fontsize=8)
+
+markers = ["s", "o", "D", "^"]
+for name, color, marker in zip(METHODS, COLORS, markers, strict=True):
+    values = results[results["model"] == name]
+    axes[0, 1].scatter(
+        values["width_80"],
+        values["coverage_80"],
+        color=color,
+        marker=marker,
+        s=25,
+        alpha=0.45,
+    )
+    axes[0, 1].errorbar(
+        values["width_80"].mean(),
+        values["coverage_80"].mean(),
+        xerr=values["width_80"].std(),
+        yerr=values["coverage_80"].std(),
+        marker=marker,
+        color=color,
+        capsize=3,
+        ms=7,
+        label=name,
+    )
+axes[0, 1].axhline(0.8, color="#253956", ls="--", lw=1)
+axes[0, 1].set(
+    title="B / Coverage and interval width",
+    xlabel="Mean 80% interval width (target units)",
+    ylabel="Empirical coverage",
+    ylim=(0, 1.03),
+)
+axes[0, 1].legend(frameon=False, fontsize=8)
+
+for row, (name, color) in enumerate(zip(METHODS, COLORS, strict=True)):
+    scores = results.loc[
+        results["model"] == name, "winkler_80"
+    ].to_numpy()
+    axes[1, 0].scatter(
+        scores,
+        row + np.linspace(-0.1, 0.1, len(scores)),
+        facecolors="none",
+        edgecolors=color,
+        s=36,
+        zorder=3,
+    )
+    axes[1, 0].errorbar(
+        scores.mean(),
+        row,
+        xerr=scores.std(ddof=1),
+        fmt="o",
+        color=color,
+        capsize=4,
+        ms=6,
+        zorder=4,
+    )
+axes[1, 0].set_yticks(np.arange(len(METHODS)), METHODS, fontsize=8)
+axes[1, 0].invert_yaxis()
+axes[1, 0].set(
+    title="C / Width and misses scored together",
+    xlabel="80% interval score (lower is better)",
+)
+
+observed, predictions = example
+axes[1, 1].plot(steps, observed, "ko-", label="Observed", ms=4)
 for name, color in zip(METHODS[1:], COLORS[1:], strict=True):
     q = predictions[name]
-    ax.plot(steps, q[:, 1], color=color, label=name, lw=1.5)
+    axes[1, 1].plot(steps, q[:, 1], color=color, label=name, lw=1.5)
     if name == "XTFT + CQR":
-        ax.fill_between(
-            steps, q[:, 0], q[:, 2], color=color, alpha=0.15
+        axes[1, 1].fill_between(
+            steps,
+            q[:, 0],
+            q[:, 2],
+            color=color,
+            alpha=0.15,
+            label="XTFT 10-90% interval",
         )
-ax.set(
-    title="First test window, first seed",
+axes[1, 1].set(
+    title="D / One fixed test window",
     xlabel="Forecast horizon",
-    ylabel="Target",
+    ylabel="Target units",
 )
-ax.legend(frameon=False, fontsize=7)
-ax.spines[["top", "right"]].set_visible(False)
+axes[1, 1].legend(frameon=False, fontsize=7)
+for ax in axes.flat:
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(alpha=0.12)
+
+# %%
+# Interpret this stress test
+# --------------------------
+# The shift begins only in the final test period. Calibration has not
+# observed that new error distribution. Consequently, no pipeline is
+# entitled to 80% test coverage simply because its interval is labelled
+# "80%". Inspect panel B and the printed values to see the shortfall.
+#
+# Window normalisation helps XTFT respond to levels in recent history.
+# Seasonal persistence also responds to recent levels, while this
+# fitted
+# ridge pipeline has no explicit level-shift correction. These are
+# properties of the particular pipelines, not universal model rankings.
+#
+# Three seeds give a sensitivity check, not a confidence interval or a
+# significance test. Runtime is specific to this machine and includes
+# fitting, selection and prediction; the calibrated variant adds CQR.
+# ``crps_q`` in the table is a quantile-based CRPS approximation.
+# More seeds, real datasets and tuned baselines are needed to
+# generalise.
+best = min(
+    METHODS[1:], key=lambda name: summary.loc[name, ("mae", "mean")]
+)
+print(f"Lowest mean MAE among calibrated pipelines: {best}.")
+for name in METHODS:
+    empirical = summary.loc[name, ("coverage_80", "mean")]
+    width = summary.loc[name, ("width_80", "mean")]
+    score = summary.loc[name, ("winkler_80", "mean")]
+    print(
+        f"{name}: coverage {empirical:.1%} versus 80% nominal; "
+        f"width {width:.2f}; interval score {score:.2f}."
+    )
+raw_coverage = summary.loc["XTFT raw", ("coverage_80", "mean")]
+cal_coverage = summary.loc["XTFT + CQR", ("coverage_80", "mean")]
+print(
+    f"CQR changes XTFT coverage by "
+    f"{100 * (cal_coverage - raw_coverage):+.1f} percentage points; "
+    "its median forecasts are unchanged."
+)
 
 # %%
 # Audit the time split
