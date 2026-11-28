@@ -102,6 +102,7 @@ html_logo = "_static/logo/xtft-symbol.svg"
 html_favicon = "_static/logo/xtft-symbol.svg"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
+html_js_files = ["code-prompts.js", "animations.js", "api-search.js"]
 # Version switcher. Every published version reads the list of the
 # "latest" build, so a new release only needs an entry in
 # _static/switcher.json (and the version activated on Read the
@@ -130,14 +131,18 @@ html_theme_options = {
     "check_switcher": False,
     # Warn readers of an older or development version.
     "show_version_warning_banner": True,
+    "navbar_start": ["navbar-logo", "version-switcher"],
+    "header_links_before_dropdown": 4,
+    "navigation_depth": 5,
+    "show_nav_level": 2,
     "navbar_end": [
-        "version-switcher",
         "theme-switcher",
         "navbar-icon-links",
     ],
-    "show_toc_level": 2,
+    "show_toc_level": 5,
     "navigation_with_keys": False,
-    "use_edit_page_button": True,
+    "use_edit_page_button": False,
+    "secondary_sidebar_items": ["page-toc", "github-card.html"],
     "footer_start": ["copyright"],
     "footer_end": ["sphinx-version"],
 }

@@ -1,13 +1,29 @@
+:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: xtft-api-index
+
 API reference
 =============
 
-The public API in four parts: the model and its training loop,
-the layers it is built from, the data utilities, and the
-framework-agnostic evaluation and calibration functions.
+Browse XTFT classes and functions, from model construction and training
+to data preparation, calibration and evaluation. Select an object to see
+its parameters, methods and examples.
 
-.. contents:: On this page
-   :local:
-   :depth: 1
+.. raw:: html
+
+   <div class="xtft-api-tools" hidden>
+     <div class="xtft-api-search-field">
+       <label for="xtft-api-search">Search the API</label>
+       <div class="xtft-api-search-box"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+         <input id="xtft-api-search" type="search" placeholder="Name, module or description..." aria-describedby="xtft-api-help" autocomplete="off" spellcheck="false"/>
+       </div>
+     </div>
+     <div class="xtft-api-category-field"><label for="xtft-api-category">Category</label><select id="xtft-api-category"><option value="">All categories</option></select></div>
+     <button type="button" class="xtft-api-clear">Clear filters</button>
+     <p id="xtft-api-help">Try <code>quantile</code>, <code>window</code> or <code>xtft.evaluation</code>. Search matches all words.</p>
+   </div>
+   <p class="xtft-api-results" role="status" aria-live="polite" aria-atomic="true"></p>
+   <div class="xtft-api-empty" hidden><strong>No matching API entries</strong><p>Try a shorter name or choose another category.</p><button type="button" class="xtft-api-reset">Show all entries</button></div>
 
 Model and training
 ------------------

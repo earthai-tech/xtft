@@ -2,21 +2,21 @@
 
 .. title:: xtft: covariate-aware probabilistic forecasting
 
+.. rst-class:: xh-document-title
+
+XTFT documentation
+##################
+
 .. raw:: html
 
    <section class="xh-hero">
      <div class="xh-hero-text">
-       <img class="xh-wordmark only-light"
-            src="_static/logo/xtft-logo.svg" alt="XTFT"/>
-       <img class="xh-wordmark only-dark"
-            src="_static/logo/xtft-logo-dark.svg" alt="XTFT"/>
-       <p class="xh-kicker">eXogenous-aware Temporal Fusion Transformer</p>
-       <h1 class="xh-headline">Forecast whole panels,
-         <span>with intervals you can trust.</span></h1>
-       <p class="xh-lede">Static attributes, observed covariates and
-         inputs known in advance, fused in one network that survives
-         level shifts and missing data, followed by a calibration
-         layer that works for any model.</p>
+       <p class="xh-kicker">Probabilistic time-series forecasting</p>
+       <h1 class="xh-headline">Forecast panels
+         <span>with calibrated uncertainty.</span></h1>
+       <p class="xh-lede">Bring static, historical and known-future inputs together.
+         Forecast multiple series, handle missing observations, and
+         calibrate uncertainty with one Python toolkit.</p>
        <div class="xh-actions">
          <a class="xh-btn xh-btn-primary"
             href="getting_started/index.html">Get started</a>
@@ -24,19 +24,31 @@
          <a class="xh-btn"
             href="https://github.com/earthai-tech/xtft">GitHub</a>
        </div>
-       <div class="xh-install"><span class="xh-prompt">$</span>
-         <code>pip install "xtft[torch]"</code></div>
+       <ul class="xh-highlights" aria-label="Key capabilities">
+         <li>Covariate-aware forecasts</li>
+         <li>Ordered quantiles</li>
+         <li>Model-agnostic calibration</li>
+       </ul>
+       <div class="xh-install"><span class="xh-prompt" aria-hidden="true">$</span>
+         <code>pip install "xtft[torch]"</code>
+         <button type="button" class="xh-install-copy" aria-label="Copy install command" title="Copy install command">
+           <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2"/></svg>
+         </button><span class="xh-install-feedback" role="status"></span></div>
      </div>
-     <div class="xh-hero-art">
+     <figure class="xh-hero-art">
+       <figcaption><span class="xh-kicker">From history to horizon</span>
+         <strong>Understand the uncertainty.</strong></figcaption>
 
 .. raw:: html
    :file: _static/hero.html
 
 .. raw:: html
 
-     </div>
+       <p class="xh-art-note">Illustrative forecast &middot; nested quantile bands</p>
+     </figure>
    </section>
 
+   <p class="xh-workflow-label">From data to a trusted forecast</p>
    <section class="xh-flow" aria-label="Workflow">
      <a class="xh-step" href="user_guide/data.html">
        <span class="xh-num">1</span><strong>Panel</strong>
@@ -52,8 +64,19 @@
        <span>proper scores and significance tests</span></a>
    </section>
 
-What it handles
----------------
+XTFT in motion
+==============
+
+From mixed inputs to calibrated intervals: three animated views of the workflow.
+
+.. raw:: html
+   :file: _static/capabilities.html
+
+Built for real-world time series
+================================
+
+From panel data to calibrated forecasts: use the complete workflow,
+or bring the calibration and evaluation tools to your own model.
 
 .. grid:: 1 2 3 3
    :gutter: 4
@@ -112,90 +135,64 @@ What it handles
       One metric and test suite for every model: CRPS, coverage,
       Diebold-Mariano, Friedman/Nemenyi.
 
-Show me the code
-----------------
-
-.. tab-set::
-
-   .. tab-item:: Model
-
-      .. code-block:: python
-
-         from xtft.nn import XTFT
-
-         model = XTFT(
-             static_input_dim=4,
-             dynamic_input_dim=5,       # past targets first
-             future_input_dim=2,
-             forecast_horizon=24,
-             quantiles=[0.1, 0.5, 0.9],
-             instance_norm=True,
-         )
-         q = model(x_static, x_dynamic, x_future)   # (batch, 24, 3)
-
-   .. tab-item:: Train
-
-      .. code-block:: python
-
-         from xtft.nn import TrainConfig, fit, predict
-
-         history = fit(
-             model, train_ds, val_ds, quantiles,
-             TrainConfig(max_epochs=50, patience=5, device="auto"),
-         )
-         q_test = predict(model, test_ds)   # (N, H, O, K)
-
-   .. tab-item:: Calibrate
-
-      .. code-block:: python
-
-         from xtft.evaluation import (
-             AdaptiveConformalCalibrator,
-             SimultaneousConformalBand,
-         )
-
-         aci = AdaptiveConformalCalibrator(quantiles).fit(y_val, q_val)
-         q_cal = aci.transform(y_test, q_test, times)
-
-         band = SimultaneousConformalBand(quantiles, coverage=0.9)
-         lower, upper = band.fit(y_val, q_val).transform_online(
-             y_test, q_test, times
-         )
-
-   .. tab-item:: Evaluate
-
-      .. code-block:: python
-
-         from xtft.evaluation import (
-             diebold_mariano,
-             evaluate_quantile_forecast,
-         )
-
-         evaluate_quantile_forecast(y_test, q_cal, quantiles)
-         diebold_mariano(crps_model_a, crps_model_b, horizon=1)
-
 From the gallery
-----------------
+================
 
 .. raw:: html
 
    <div class="xh-gallery">
-     <a href="auto_examples/plot_01_quickstart.html">
-       <img src="_images/sphx_glr_plot_01_quickstart_thumb.png" alt=""/>
-       <span>Forecast a panel of series</span></a>
-     <a href="auto_examples/plot_02_missing_data.html">
-       <img src="_images/sphx_glr_plot_02_missing_data_thumb.png" alt=""/>
-       <span>Missing inputs and level shift</span></a>
-     <a href="auto_examples/plot_03_calibration.html">
-       <img src="_images/sphx_glr_plot_03_calibration_thumb.png" alt=""/>
-       <span>Calibrate any quantile forecast</span></a>
-     <a href="auto_examples/plot_04_compare_forecasters.html">
-       <img src="_images/sphx_glr_plot_04_compare_forecasters_thumb.png" alt=""/>
-       <span>Compare forecasters</span></a>
+     <a class="xh-gallery-card" href="auto_examples/plot_01_quickstart.html">
+       <div class="xh-gallery-visual">
+         <img src="_images/sphx_glr_plot_01_quickstart_thumb.png" alt="" loading="lazy"/>
+         <div class="xh-gallery-detail"><span class="xh-gallery-tag">Model & inputs</span>
+           <p>Train XTFT with static, historical and calendar inputs, then inspect quantile forecasts across a panel.</p><span class="xh-gallery-cta">Explore example &#8594;</span></div>
+       </div>
+       <span class="xh-gallery-title">Forecast a panel of series</span>
+     </a>
+     <a class="xh-gallery-card" href="auto_examples/plot_02_missing_data.html">
+       <div class="xh-gallery-visual">
+         <img src="_images/sphx_glr_plot_02_missing_data_thumb.png" alt="" loading="lazy"/>
+         <div class="xh-gallery-detail"><span class="xh-gallery-tag">Resilient forecasting</span>
+           <p>Explore missing observations, learned masks and window normalisation when the data level changes.</p><span class="xh-gallery-cta">Explore example &#8594;</span></div>
+       </div>
+       <span class="xh-gallery-title">Missing inputs and level shifts</span>
+     </a>
+     <a class="xh-gallery-card" href="auto_examples/plot_03_calibration.html">
+       <div class="xh-gallery-visual">
+         <img src="_images/sphx_glr_plot_03_calibration_thumb.png" alt="" loading="lazy"/>
+         <div class="xh-gallery-detail"><span class="xh-gallery-tag">Uncertainty</span>
+           <p>Compare conformal corrections and adaptive intervals as forecast errors change over time.</p><span class="xh-gallery-cta">Explore example &#8594;</span></div>
+       </div>
+       <span class="xh-gallery-title">Calibrate any quantile forecast</span>
+     </a>
+     <a class="xh-gallery-card" href="auto_examples/plot_04_compare_forecasters.html">
+       <div class="xh-gallery-visual">
+         <img src="_images/sphx_glr_plot_04_compare_forecasters_thumb.png" alt="" loading="lazy"/>
+         <div class="xh-gallery-detail"><span class="xh-gallery-tag">Evaluation</span>
+           <p>Score models consistently and compare their losses with statistical tests and critical-difference ranks.</p><span class="xh-gallery-cta">Explore example &#8594;</span></div>
+       </div>
+       <span class="xh-gallery-title">Compare forecasters</span>
+     </a>
+     <a class="xh-gallery-card" href="auto_examples/plot_05_horizon_coverage.html">
+       <div class="xh-gallery-visual">
+         <img src="_images/sphx_glr_plot_05_horizon_coverage_thumb.png" alt="" loading="lazy"/>
+         <div class="xh-gallery-detail"><span class="xh-gallery-tag">Calibration diagnostics</span>
+           <p>See how horizon-specific conformal margins correct narrow intervals on an independent synthetic test set.</p><span class="xh-gallery-cta">Explore example &#8594;</span></div>
+       </div>
+       <span class="xh-gallery-title">Coverage at every horizon</span>
+     </a>
+     <a class="xh-gallery-card" href="auto_examples/plot_06_rolling_evaluation.html">
+       <div class="xh-gallery-visual">
+         <img src="_images/sphx_glr_plot_06_rolling_evaluation_thumb.png" alt="" loading="lazy"/>
+         <div class="xh-gallery-detail"><span class="xh-gallery-tag">Chronological validation</span>
+           <p>Visualise rolling forecast origins, available history and future targets before building an evaluation.</p><span class="xh-gallery-cta">Explore example &#8594;</span></div>
+       </div>
+       <span class="xh-gallery-title">Design a rolling evaluation</span>
+     </a>
    </div>
 
 Where to next
--------------
+=============
 
 .. raw:: html
 
@@ -220,10 +217,12 @@ please cite the repository. xtft is released under the BSD
 
 .. toctree::
    :hidden:
+   :maxdepth: 5
 
    getting_started/index
    user_guide/index
    auto_examples/index
    api/index
    development/index
+   development/contributing
    changelog

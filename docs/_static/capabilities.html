@@ -1,0 +1,49 @@
+<div class="xh-motion-grid">
+  <figure class="xh-motion-card">
+    <figcaption><span class="xh-kicker">Fuse the inputs</span><h3>Different signals. One forecast.</h3></figcaption>
+    <svg viewBox="0 0 400 240" role="img" aria-labelledby="fusion-title fusion-desc">
+      <title id="fusion-title">Covariates flowing into a forecasting model</title>
+      <desc id="fusion-desc">Static attributes, historical observations and known-future inputs converge on XTFT, producing three ordered quantile forecasts.</desc>
+      <g class="xm-wire"><path d="M116 52 C166 52 146 120 192 120"/><path d="M116 120 H192"/><path d="M116 188 C166 188 146 120 192 120"/><path d="M254 120 H280"/></g>
+      <g class="xm-input"><rect x="12" y="30" width="104" height="44" rx="9"/><rect x="12" y="98" width="104" height="44" rx="9"/><rect x="12" y="166" width="104" height="44" rx="9"/></g>
+      <g class="xm-text" text-anchor="middle"><text x="64" y="57">Static</text><text x="64" y="125">Historical</text><text x="64" y="193">Known future</text></g>
+      <rect class="xm-core" x="186" y="88" width="68" height="64" rx="16"/>
+      <text class="xm-text xm-core-text" x="220" y="125" text-anchor="middle">XTFT</text>
+      <g class="xm-flow"><circle cx="143" cy="70" r="4"/><circle cx="156" cy="120" r="4"/><circle cx="143" cy="170" r="4"/></g>
+      <g class="xm-quantiles" pathLength="1"><path d="M280 120 Q300 66 320 80 T386 46"/><path d="M280 120 Q300 100 320 114 T386 94"/><path d="M280 120 Q300 146 320 158 T386 155"/></g>
+      <g class="xm-small"><text x="284" y="211">Ordered quantiles</text></g>
+    </svg>
+    <p class="xh-motion-note">Combine column roles with variable selection at every step.</p>
+    <a href="user_guide/model.html">Explore the model <span aria-hidden="true">&#8594;</span></a>
+  </figure>
+  <figure class="xh-motion-card">
+    <figcaption><span class="xh-kicker">Handle imperfect data</span><h3>Keep the context through gaps.</h3></figcaption>
+    <svg viewBox="0 0 400 240" role="img" aria-labelledby="gaps-title gaps-desc">
+      <title id="gaps-title">Missing observations and a changing level</title>
+      <desc id="gaps-desc">A time series has a highlighted missing region followed by a level shift. Mask indicators distinguish observed and missing inputs.</desc>
+      <g class="xm-grid"><path d="M20 60 H384 M20 110 H384 M20 160 H384"/></g>
+      <rect class="xm-gap" x="128" y="32" width="66" height="150" rx="8"/>
+      <path class="xm-series" d="M20 142 L37 124 L54 140 L71 113 L88 130 L105 108 L122 124 M200 113 L217 130 L234 106 L251 120 L268 64 L285 79 L302 53 L319 68 L336 42 L353 56 L370 35"/>
+      <path class="xm-bridge" d="M122 124 Q161 105 200 113"/>
+      <g class="xm-small"><text x="139" y="24">gap</text><text x="273" y="24">level shift</text><text x="20" y="229">Observed</text><text x="134" y="229">Masked</text></g>
+      <g class="xm-mask"><rect x="20" y="194" width="22" height="10" rx="3"/><rect x="51" y="194" width="22" height="10" rx="3"/><rect x="82" y="194" width="22" height="10" rx="3"/><rect class="xm-missing" x="134" y="194" width="22" height="10" rx="3"/><rect class="xm-missing" x="165" y="194" width="22" height="10" rx="3"/><rect x="217" y="194" width="22" height="10" rx="3"/><rect x="248" y="194" width="22" height="10" rx="3"/><rect x="279" y="194" width="22" height="10" rx="3"/><rect x="310" y="194" width="22" height="10" rx="3"/><rect x="341" y="194" width="22" height="10" rx="3"/></g>
+    </svg>
+    <p class="xh-motion-note">Masks handle missing inputs; window normalisation adapts to level shifts.</p>
+    <a href="user_guide/missing_data.html">Understand missing inputs <span aria-hidden="true">&#8594;</span></a>
+  </figure>
+  <figure class="xh-motion-card">
+    <figcaption><span class="xh-kicker">Calibrate uncertainty</span><h3>Let intervals adapt to errors.</h3></figcaption>
+    <svg viewBox="0 0 400 240" role="img" aria-labelledby="cal-title cal-desc">
+      <title id="cal-title">Adaptive prediction intervals</title>
+      <desc id="cal-desc">An illustrative interval expands around a median forecast to cover observations with larger errors. This does not represent measured coverage.</desc>
+      <g class="xm-grid"><path d="M20 60 H384 M20 110 H384 M20 160 H384"/></g>
+      <path class="xm-cal-band" d="M20 91 Q65 54 110 87 T200 83 T290 79 T380 75 L380 157 Q335 197 290 161 T200 165 T110 169 T20 173 Z"/>
+      <path class="xm-cal-median" d="M20 132 Q65 95 110 128 T200 124 T290 120 T380 116"/>
+      <g class="xm-cal-points"><circle cx="35" cy="132" r="4"/><circle cx="68" cy="90" r="4"/><circle cx="101" cy="146" r="4"/><circle cx="134" cy="166" r="4"/><circle cx="167" cy="113" r="4"/><circle cx="200" cy="73" r="4"/><circle cx="233" cy="99" r="4"/><circle cx="266" cy="163" r="4"/><circle cx="299" cy="134" r="4"/><circle cx="332" cy="94" r="4"/><circle cx="365" cy="68" r="4"/></g>
+      <g class="xm-small"><text x="20" y="223">Forecast + held-out errors</text><text x="253" y="223">Adaptive intervals</text></g>
+    </svg>
+    <p class="xh-motion-note">Calibrate quantile forecasts from XTFT or another forecasting model.</p>
+    <a href="user_guide/calibration.html">Explore calibration <span aria-hidden="true">&#8594;</span></a>
+  </figure>
+</div>
+<div class="xh-motion-controls"><button type="button" class="xh-animation-toggle" aria-pressed="false">Pause animations</button></div>
