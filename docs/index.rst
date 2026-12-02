@@ -211,9 +211,13 @@ Where to next
 
 .. rst-class:: xh-footnote
 
-A paper describing XTFT is in preparation; until it is published,
-please cite the repository. xtft is released under the BSD
-3-Clause licence. This documentation describes version |release|.
+A paper describing XTFT is under review; until it is published,
+please cite the software,
+`doi:10.5281/zenodo.24753330 <https://doi.org/10.5281/zenodo.24753330>`_,
+and for the results of the paper the results archive,
+`doi:10.5281/zenodo.24753061 <https://doi.org/10.5281/zenodo.24753061>`_.
+xtft is released under the BSD 3-Clause licence. This
+documentation describes version |release|.
 
 .. toctree::
    :hidden:

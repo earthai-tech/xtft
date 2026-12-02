@@ -7,6 +7,7 @@
   <em>Forecast many related time series at once, with static, observed and known-future inputs, and with intervals that keep the coverage they claim.</em>
   <br/><br/>
   <a href="https://pypi.org/project/xtft/"><img alt="PyPI" src="https://img.shields.io/pypi/v/xtft?label=PyPI&color=orange&logo=pypi&logoColor=white"/></a>
+  <a href="https://doi.org/10.5281/zenodo.24753330"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.24753330.svg"/></a>
   <a href="https://github.com/earthai-tech/xtft/actions/workflows/release.yml"><img alt="Release" src="https://github.com/earthai-tech/xtft/actions/workflows/release.yml/badge.svg"/></a>
   <a href="https://github.com/earthai-tech/xtft/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/earthai-tech/xtft/actions/workflows/tests.yml/badge.svg?branch=master"/></a>
   <a href="https://codecov.io/gh/earthai-tech/xtft"><img alt="Coverage" src="https://codecov.io/gh/earthai-tech/xtft/branch/master/graph/badge.svg"/></a>
@@ -243,8 +244,22 @@ checks and the release process; work on the `dev` branch.
 
 ## 📝 Citing
 
-A paper describing XTFT is in preparation; until it is published,
-please cite this repository.
+A paper describing XTFT is under review. Until it is published,
+please cite the software and, for the results of the paper, the
+results archive:
+
+- Kouadio, K. L., Liu, Z., Liu, R., Bizimana, P. C., Yang, G. and
+  Liu, W. (2026). *XTFT: eXogenous-aware Temporal Fusion
+  Transformer* (v0.1.0). Zenodo.
+  [https://doi.org/10.5281/zenodo.24753330](https://doi.org/10.5281/zenodo.24753330)
+- Kouadio, K. L., Liu, Z., Liu, R., Bizimana, P. C., Yang, G. and
+  Liu, W. (2026). *Results and reproduction data for
+  "Covariate-aware probabilistic forecasting with calibrated,
+  shift-robust uncertainty"* (1.0). Zenodo.
+  [https://doi.org/10.5281/zenodo.24753061](https://doi.org/10.5281/zenodo.24753061)
+
+GitHub's *Cite this repository* button (from `CITATION.cff`) gives
+the software citation in BibTeX and APA.
 
 ## ⚖️ Licence
 

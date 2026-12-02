@@ -4,6 +4,14 @@ title: "XTFT: eXogenous-aware Temporal Fusion Transformer"
 type: software
 version: 0.1.0
 date-released: "2026-12-02"
+doi: 10.5281/zenodo.24753330
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24753330
+    description: "Software archive on Zenodo (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.24753061
+    description: "Results and reproduction data of the accompanying article"
 authors:
   - family-names: Kouadio
     given-names: Kouao Laurent
