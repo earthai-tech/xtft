@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/_static/logo/xtft-logo-dark.svg">
-    <img src="docs/_static/logo/xtft-logo.svg" alt="XTFT: covariate-aware probabilistic forecasting" width="560"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/earthai-tech/xtft/master/docs/_static/logo/xtft-logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/earthai-tech/xtft/master/docs/_static/logo/xtft-logo.svg" alt="XTFT: covariate-aware probabilistic forecasting" width="560"/>
   </picture>
   <br/>
   <em>Forecast many related time series at once, with static, observed and known-future inputs, and with intervals that keep the coverage they claim.</em>
@@ -23,14 +23,14 @@
   <a href="https://numpydoc.readthedocs.io/"><img alt="Docstrings: numpydoc" src="https://img.shields.io/badge/docstrings-numpydoc-4dabcf"/></a>
   <a href="https://docs.pytest.org/"><img alt="Tested with pytest" src="https://img.shields.io/badge/tested%20with-pytest-0a9edc?logo=pytest&logoColor=white"/></a>
   <a href="https://opensource.org/licenses/BSD-3-Clause"><img alt="License: BSD-3-Clause" src="https://img.shields.io/badge/license-BSD--3--Clause-blue"/></a>
-  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"/></a>
+  <a href="https://github.com/earthai-tech/xtft/blob/master/CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"/></a>
   <br/><br/>
 
 **[Documentation](https://xtft.readthedocs.io)** ·
 [Quick start](#-quick-start) ·
 [Examples](https://xtft.readthedocs.io/en/latest/auto_examples/index.html) ·
 [API](https://xtft.readthedocs.io/en/latest/api/index.html) ·
-[Contributing](CONTRIBUTING.md)
+[Contributing](https://github.com/earthai-tech/xtft/blob/master/CONTRIBUTING.md)
 
 </div>
 
@@ -60,8 +60,7 @@ it, and ships a calibration layer that works for **any** model.
 pip install "xtft[torch]"
 ```
 
-Requires **Python 3.10+**. Until the first release is on PyPI,
-install from the repository (below).
+Requires **Python 3.10+**.
 
 <details>
 <summary><b>Optional extras, GPUs &amp; source install</b></summary>
@@ -224,7 +223,7 @@ The PyTorch path never imports TensorFlow, and `xtft.evaluation` and
 
 ## 📊 Benchmarks
 
-[`benchmarks/`](benchmarks/README.md) compares XTFT with TFT,
+[`benchmarks/`](https://github.com/earthai-tech/xtft/blob/master/benchmarks/README.md) compares XTFT with TFT,
 PatchTST, NBEATSx, DLinear, LSTM, LightGBM, LEAR and statistical
 baselines under one protocol (same inputs, horizons, origins and
 training budget; several seeds; shared metrics and calibration), on
@@ -239,7 +238,7 @@ python benchmarks/run.py --dataset EPF-DE --model xtft --horizon 24
 ## 🤝 Contributing
 
 Issues and pull requests are welcome. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, the
+[CONTRIBUTING.md](https://github.com/earthai-tech/xtft/blob/master/CONTRIBUTING.md) for the development setup, the
 checks and the release process; work on the `dev` branch.
 
 ## 📝 Citing
@@ -263,4 +262,4 @@ the software citation in BibTeX and APA.
 
 ## ⚖️ Licence
 
-BSD-3-Clause, see [LICENSE](LICENSE).
+BSD-3-Clause, see [LICENSE](https://github.com/earthai-tech/xtft/blob/master/LICENSE).
