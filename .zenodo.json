@@ -1,0 +1,48 @@
+{
+  "title": "XTFT: eXogenous-aware Temporal Fusion Transformer",
+  "upload_type": "software",
+  "description": "XTFT forecasts panels of related time series with static, observed and known-future covariates. It adds per-window normalisation against level shift, native handling of missing inputs and non-crossing quantiles to the Temporal Fusion Transformer, and provides a model-agnostic calibration layer (conformalised quantile regression, adaptive conformal inference and whole-path bands). The repository contains the PyTorch library, an optional TensorFlow/Keras backend, the benchmark harness and the job scripts used in the accompanying article.",
+  "creators": [
+    {
+      "name": "Kouadio, Kouao Laurent",
+      "affiliation": "Laboratoire des Sciences Géographiques, du Génie Civil et des Géosciences, École Supérieure des Mines et Géologie (ESMG), Institut National Polytechnique Félix Houphouët-Boigny (INP-HB), Yamoussoukro, Côte d'Ivoire"
+    },
+    {
+      "name": "Liu, Zhuo",
+      "affiliation": "School of Geosciences and Info-physics, Central South University, Changsha, China"
+    },
+    {
+      "name": "Liu, Rong",
+      "affiliation": "School of Geosciences and Info-physics, Central South University, Changsha, China"
+    },
+    {
+      "name": "Bizimana, Pierre Claver",
+      "affiliation": "Institute of Digital Technologies, University of Burundi, Bujumbura, Burundi"
+    },
+    {
+      "name": "Yang, Gaofeng",
+      "affiliation": "School of Geosciences and Info-physics, Central South University, Changsha, China"
+    },
+    {
+      "name": "Liu, Wenxiang",
+      "affiliation": "School of Geosciences and Info-physics, Central South University, Changsha, China; Guangdong Geological Bureau, Guangzhou, China"
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "probabilistic forecasting",
+    "time series",
+    "temporal fusion transformer",
+    "conformal prediction",
+    "deep learning",
+    "PyTorch"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/earthai-tech/xtft",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "language": "eng"
+}

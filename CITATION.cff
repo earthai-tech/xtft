@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "XTFT: eXogenous-aware Temporal Fusion Transformer"
+type: software
+authors:
+  - family-names: Kouadio
+    given-names: Kouao Laurent
+    affiliation: "École Supérieure des Mines et Géologie (ESMG), Institut National Polytechnique Félix Houphouët-Boigny (INP-HB), Yamoussoukro, Côte d'Ivoire"
+  - family-names: Liu
+    given-names: Zhuo
+    affiliation: "School of Geosciences and Info-physics, Central South University, Changsha, China"
+  - family-names: Liu
+    given-names: Rong
+    affiliation: "School of Geosciences and Info-physics, Central South University, Changsha, China"
+  - family-names: Bizimana
+    given-names: Pierre Claver
+    affiliation: "Institute of Digital Technologies, University of Burundi, Bujumbura, Burundi"
+  - family-names: Yang
+    given-names: Gaofeng
+    affiliation: "School of Geosciences and Info-physics, Central South University, Changsha, China"
+  - family-names: Liu
+    given-names: Wenxiang
+    affiliation: "School of Geosciences and Info-physics, Central South University, Changsha, China"
+repository-code: "https://github.com/earthai-tech/xtft"
+url: "https://xtft.readthedocs.io"
+license: BSD-3-Clause
+keywords:
+  - probabilistic forecasting
+  - time series
+  - temporal fusion transformer
+  - conformal prediction
+  - deep learning
