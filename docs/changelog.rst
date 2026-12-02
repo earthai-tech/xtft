@@ -56,6 +56,13 @@ Changelog
 
 .. |Breaking| replace:: :change-breaking:`Breaking`
 
+0.1.1 (2026-12-02)
+------------------
+
+* |Docs| Software and results archives on Zenodo: DOI badge and
+  citations in the README, ``CITATION.cff`` and the documentation
+  home page.
+
 0.1.0 (2026-12-02)
 ------------------
 

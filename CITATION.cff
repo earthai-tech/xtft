@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "XTFT: eXogenous-aware Temporal Fusion Transformer"
 type: software
-version: 0.1.0
+version: 0.1.1
 date-released: "2026-12-02"
 doi: 10.5281/zenodo.24753330
 identifiers:

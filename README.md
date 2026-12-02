@@ -12,13 +12,13 @@
   <a href="https://github.com/earthai-tech/xtft/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/earthai-tech/xtft/actions/workflows/tests.yml/badge.svg?branch=master"/></a>
   <a href="https://codecov.io/gh/earthai-tech/xtft"><img alt="Coverage" src="https://codecov.io/gh/earthai-tech/xtft/branch/master/graph/badge.svg"/></a>
   <a href="https://xtft.readthedocs.io/en/latest/"><img alt="Docs" src="https://github.com/earthai-tech/xtft/actions/workflows/docs.yml/badge.svg?branch=master"/></a>
-  <a href="https://github.com/earthai-tech/xtft/actions/workflows/lint.yml"><img alt="Lint" src="https://github.com/earthai-tech/xtft/actions/workflows/lint.yml/badge.svg?branch=master"/></a>
   <br/>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776ab?logo=python&logoColor=white"/>
   <img alt="Backends: PyTorch (default) | TensorFlow/Keras 3" src="https://img.shields.io/badge/backend-PyTorch%20%7C%20TensorFlow-ee4c2c?logo=pytorch&logoColor=white"/>
   <img alt="Devices" src="https://img.shields.io/badge/devices-CPU%20%7C%20CUDA%20%7C%20MPS-76b900?logo=nvidia&logoColor=white"/>
   <img alt="Platform" src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey"/>
   <br/>
+  <a href="https://github.com/earthai-tech/xtft/actions/workflows/lint.yml"><img alt="Lint" src="https://github.com/earthai-tech/xtft/actions/workflows/lint.yml/badge.svg?branch=master"/></a>
   <a href="https://github.com/astral-sh/ruff"><img alt="Code style: ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"/></a>
   <a href="https://numpydoc.readthedocs.io/"><img alt="Docstrings: numpydoc" src="https://img.shields.io/badge/docstrings-numpydoc-4dabcf"/></a>
   <a href="https://docs.pytest.org/"><img alt="Tested with pytest" src="https://img.shields.io/badge/tested%20with-pytest-0a9edc?logo=pytest&logoColor=white"/></a>
