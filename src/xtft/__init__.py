@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import importlib
 import logging
+from importlib import metadata as _metadata
 
 from . import backends
 from .backends import (
@@ -39,9 +40,11 @@ from .backends import (
 )
 
 try:
-    from ._version import version as __version__
-except ImportError:  # editable install without a build step
-    __version__ = "0.1.0.dev0"
+    # The installed distribution is the single source of the version
+    # (``version`` in pyproject.toml).
+    __version__ = _metadata.version("xtft")
+except _metadata.PackageNotFoundError:  # source tree, not installed
+    __version__ = "0+unknown"
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
 

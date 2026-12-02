@@ -56,7 +56,7 @@ Changelog
 
 .. |Breaking| replace:: :change-breaking:`Breaking`
 
-0.1.0 (unreleased)
+0.1.0 (2026-12-02)
 ------------------
 
 First public version.

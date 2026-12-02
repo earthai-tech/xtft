@@ -1,9 +1,14 @@
 [
   {
+    "name": "0.1.0 (stable)",
+    "version": "stable",
+    "url": "https://xtft.readthedocs.io/en/stable/",
+    "preferred": true
+  },
+  {
     "name": "latest (master)",
     "version": "latest",
-    "url": "https://xtft.readthedocs.io/en/latest/",
-    "preferred": true
+    "url": "https://xtft.readthedocs.io/en/latest/"
   },
   {
     "name": "dev",
